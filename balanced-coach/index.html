@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#121713">
+<title>[Coach Name] | Balanced Lifestyle Coach</title>
+<meta name="description" content="Balanced lifestyle coaching: a balanced diet, balanced training and a pace you can keep. Level 3 certified coach, HYROX and marathon athlete.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23121713%22/%3E%3Cpath%20d=%22M14%2038h36%22%20stroke=%22%23efe9dc%22%20stroke-width=%224%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M32%2038L22%2024h20Z%22%20fill=%22%23efe9dc%22/%3E%3Ccircle%20cx=%2232%22%20cy=%2246%22%20r=%224%22%20fill=%22%23ff6a3d%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121713;
+    --deep:#18231c;
+    --base:#1f3026;
+    --raise:#2a4133;
+    --cream:#efe9dc;
+    --sand:#d8cfbb;
+    --accent:#ff6a3d;
+    --line: rgba(239,233,220,0.14);
+    --line-strong: rgba(239,233,220,0.26);
+    --ff-display:'Fraunces', serif;
+    --ff-body:'Inter', sans-serif;
+    --ff-mono:'IBM Plex Mono', monospace;
+    --ease: cubic-bezier(.16,.84,.44,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px;}
+  body{background:var(--base);color:var(--cream);font-family:var(--ff-body);overflow-x:hidden;}
+  ::selection{background:var(--accent);color:var(--ink);}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  a,button,.faq-q,.testi-dot{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px;}
+  @media (max-width:640px){.wrap{padding:0 22px;}}
+
+  #scroll-progress{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:1000;width:0%;transition:width .1s linear;}
+
+  /* ---------- Nav ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:900;padding:26px 0;border-bottom:1px solid transparent;transition:padding .4s var(--ease),background .4s var(--ease),border-color .4s var(--ease);}
+  header.scrolled{padding:16px 0;background:rgba(18,23,19,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-weight:700;font-size:1.2rem;letter-spacing:-.035em;color:#fff;}
+  .logo span{color:var(--accent);}
+  .nav-links{display:flex;gap:34px;list-style:none;font-size:.86rem;letter-spacing:.03em;}
+  .nav-links a{position:relative;padding-bottom:4px;opacity:.85;transition:opacity .3s;}
+  .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--accent);transition:width .35s var(--ease);}
+  .nav-links a:hover{opacity:1;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{font-size:.82rem;padding:11px 22px;border:1px solid var(--sand);border-radius:100px;letter-spacing:.03em;transition:all .35s var(--ease);}
+  .nav-cta:hover{background:var(--accent);border-color:var(--accent);color:var(--ink);}
+  .nav-toggle{display:none;flex-direction:column;gap:5px;z-index:901;}
+  .nav-toggle span{width:24px;height:1px;background:var(--cream);}
+  @media (max-width:900px){.nav-links,.nav-cta.desktop{display:none;}.nav-toggle{display:flex;}}
+  @media (max-width:640px){header.scrolled{backdrop-filter:none;background:rgba(18,23,19,.97);}.nav-toggle{padding:14px 8px;margin-right:-8px;}}
+  #mobile-panel{position:fixed;inset:0;background:var(--ink);z-index:850;display:flex;flex-direction:column;justify-content:center;gap:30px;padding:40px;transform:translateY(-100%);transition:transform .5s var(--ease);}
+  #mobile-panel.open{transform:translateY(0);}
+  #mobile-panel a{font-family:var(--ff-display);font-size:1.8rem;font-style:italic;}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:120px 0 110px;
+    background:radial-gradient(120% 90% at 85% 20%, #2f4a39 0%, var(--deep) 45%, var(--ink) 100%);}
+  #route{position:absolute;inset:0;width:100%;height:100%;opacity:.55;}
+  #route path.contour{fill:none;stroke:var(--sand);stroke-width:.6;opacity:.35;}
+  #route path.run{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:3000;stroke-dashoffset:3000;transition:stroke-dashoffset 3.2s var(--ease) .4s;}
+  #route.drawn path.run{stroke-dashoffset:0;}
+  #route circle{fill:var(--accent);}
+  .hero-grain{position:absolute;inset:0;pointer-events:none;opacity:.05;z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .hero-inner{position:relative;z-index:2;}
+  .eyebrow{font-family:var(--ff-mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);display:flex;align-items:center;gap:12px;margin-bottom:28px;opacity:0;transform:translateY(14px);animation:fadeUp .9s var(--ease) .1s forwards;}
+  .eyebrow::before{content:'';width:34px;height:1px;background:var(--accent);}
+  h1.headline{font-family:var(--ff-display);font-weight:500;letter-spacing:-.01em;font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:1.03;max-width:15ch;opacity:0;transform:translateY(24px);animation:fadeUp 1s var(--ease) .25s forwards;}
+  h1.headline em{font-style:italic;color:var(--accent);font-weight:400;}
+  .hero-sub{font-size:1.08rem;line-height:1.7;color:rgba(239,233,220,.74);max-width:46ch;margin-top:28px;opacity:0;transform:translateY(20px);animation:fadeUp 1s var(--ease) .45s forwards;}
+  .hero-ctas{display:flex;gap:18px;margin-top:44px;flex-wrap:wrap;opacity:0;transform:translateY(20px);animation:fadeUp 1s var(--ease) .6s forwards;}
+  .btn-primary{position:relative;overflow:hidden;display:inline-block;padding:16px 32px;background:var(--accent);color:var(--ink);border-radius:100px;font-size:.92rem;font-weight:600;letter-spacing:.02em;transition:transform .4s var(--ease),box-shadow .4s var(--ease);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(255,106,61,.55);}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rippleAnim .6s var(--ease);pointer-events:none;width:80px;height:80px;margin:-40px 0 0 -40px;}
+  @keyframes rippleAnim{to{transform:scale(3);opacity:0;}}
+  .btn-secondary{padding:16px 30px;border:1px solid var(--line-strong);border-radius:100px;font-size:.92rem;letter-spacing:.02em;display:flex;align-items:center;gap:10px;transition:all .35s var(--ease);}
+  .btn-secondary:hover{border-color:var(--sand);background:rgba(239,233,220,.08);}
+  .vitals-strip{position:absolute;bottom:0;left:0;right:0;z-index:2;display:flex;border-top:1px solid var(--line);backdrop-filter:blur(6px);background:rgba(18,23,19,.4);}
+  .vital{flex:1;padding:18px 20px;border-right:1px solid var(--line);font-family:var(--ff-mono);display:flex;flex-direction:column;gap:4px;}
+  .vital:last-child{border-right:none;}
+  .vital .label{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,233,220,.5);}
+  .vital .value{font-size:1.05rem;color:var(--sand);}
+  @media (max-width:760px){.vitals-strip{flex-wrap:wrap;}.vital{flex:1 1 50%;padding:14px 16px;}.vital:nth-child(2){border-right:none;}.vital:nth-child(-n+2){border-bottom:1px solid var(--line);}.hero{padding-bottom:170px;}}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+  /* ---------- Sections ---------- */
+  section{position:relative;padding:140px 0;}
+  @media (max-width:760px){section{padding:90px 0;}}
+  .alt{background:var(--deep);}
+  .section-head{max-width:640px;margin-bottom:72px;}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-eyebrow{font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:block;}
+  h2.section-title{font-family:var(--ff-display);font-size:clamp(2rem,3.6vw,3.1rem);font-weight:500;line-height:1.12;}
+  h2.section-title em{font-style:italic;color:var(--accent);font-weight:400;}
+  .section-desc{margin-top:20px;color:rgba(239,233,220,.7);line-height:1.7;font-size:1.02rem;}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-stagger>*{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+  .reveal-stagger.in>*{opacity:1;transform:translateY(0);}
+  .reveal-stagger.in>*:nth-child(2){transition-delay:.1s;}
+  .reveal-stagger.in>*:nth-child(3){transition-delay:.2s;}
+  .reveal-stagger.in>*:nth-child(4){transition-delay:.3s;}
+  .reveal-stagger.in>*:nth-child(5){transition-delay:.4s;}
+  .reveal-stagger.in>*:nth-child(6){transition-delay:.5s;}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center;}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:50px;}}
+  .photo{aspect-ratio:4/5;border-radius:6px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--raise),var(--ink));border:1px solid var(--line);}
+  .photo .ph-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--ff-mono);font-size:.78rem;letter-spacing:.1em;color:rgba(239,233,220,.4);padding:20px;}
+  .frame-tag{position:absolute;top:18px;left:18px;font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.12em;color:var(--sand);border:1px solid var(--line-strong);padding:5px 10px;border-radius:100px;}
+  .about-bio p{color:rgba(239,233,220,.74);line-height:1.8;font-size:1.02rem;margin-bottom:18px;}
+  .creds{display:flex;gap:28px;margin:30px 0 40px;flex-wrap:wrap;}
+  .cred{font-family:var(--ff-mono);font-size:.78rem;color:var(--sand);border-left:2px solid var(--accent);padding-left:12px;line-height:1.5;}
+  .counters{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line);padding-top:36px;}
+  @media (max-width:560px){.counters{grid-template-columns:1fr 1fr;}}
+  .counter .num{font-family:var(--ff-mono);font-size:clamp(1.6rem,3vw,2.2rem);color:var(--accent);}
+  .counter .cap{font-size:.76rem;letter-spacing:.06em;color:rgba(239,233,220,.55);margin-top:6px;}
+
+  /* ---------- Balance (philosophy) ---------- */
+  .balance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+  @media (max-width:900px){.balance-grid{grid-template-columns:1fr;}}
+  .pillar{background:var(--base);padding:48px 36px;position:relative;transition:background .4s var(--ease);}
+  .pillar:hover{background:var(--raise);}
+  .pillar .idx{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.14em;color:rgba(239,233,220,.45);}
+  .pillar h3{font-family:var(--ff-display);font-weight:500;font-size:1.6rem;margin:22px 0 14px;}
+  .pillar h3 em{font-style:italic;color:var(--accent);font-weight:400;}
+  .pillar p{font-size:.94rem;line-height:1.7;color:rgba(239,233,220,.68);}
+  .pillar ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:10px;}
+  .pillar li{font-size:.86rem;color:rgba(239,233,220,.78);display:flex;gap:10px;}
+  .pillar li::before{content:'—';color:var(--accent);}
+  .scale{display:block;width:120px;height:56px;margin:0 auto 34px;color:var(--sand);}
+  .scale .beam{transform-origin:60px 18px;animation:tilt 5s ease-in-out infinite;}
+  @keyframes tilt{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+
+  /* ---------- Not a 1-2 day task ---------- */
+  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;background:var(--ink);}
+  .marquee-track{display:flex;gap:48px;white-space:nowrap;animation:scrollX 32s linear infinite;width:max-content;}
+  .marquee-track span{font-family:var(--ff-display);font-style:italic;font-size:clamp(1.4rem,2.6vw,2.2rem);color:var(--cream);}
+  .marquee-track span.dot{color:var(--accent);font-style:normal;}
+  @keyframes scrollX{to{transform:translateX(-50%);}}
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  @media (max-width:900px){.timeline{grid-template-columns:1fr 1fr;row-gap:40px;}}
+  @media (max-width:560px){.timeline{grid-template-columns:1fr;}}
+  .step{padding:0 26px 0 0;position:relative;}
+  .step .bar{height:2px;background:var(--line-strong);margin-bottom:26px;position:relative;overflow:hidden;}
+  .step .bar::after{content:'';position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease);}
+  .timeline.in .step .bar::after{transform:scaleX(1);}
+  .timeline.in .step:nth-child(2) .bar::after{transition-delay:.35s;}
+  .timeline.in .step:nth-child(3) .bar::after{transition-delay:.7s;}
+  .timeline.in .step:nth-child(4) .bar::after{transition-delay:1.05s;}
+  .step .when{font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+  .step h3{font-family:var(--ff-display);font-weight:500;font-size:1.35rem;margin:12px 0 10px;}
+  .step p{font-size:.92rem;line-height:1.65;color:rgba(239,233,220,.66);}
+
+  /* ---------- Services ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+  @media (max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{background:var(--deep);padding:44px 34px;transition:background .4s var(--ease),transform .4s var(--ease);}
+  .service-card:hover{background:var(--raise);transform:translateY(-4px);}
+  .service-icon{width:38px;height:38px;margin-bottom:26px;color:var(--accent);}
+  .service-card h3{font-family:var(--ff-display);font-weight:500;font-size:1.3rem;margin-bottom:12px;}
+  .service-card p{font-size:.92rem;line-height:1.65;color:rgba(239,233,220,.66);}
+
+  /* ---------- Race / athlete ---------- */
+  .race-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  @media (max-width:900px){.race-grid{grid-template-columns:1fr;}}
+  .race{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--base);}
+  .race .photo{aspect-ratio:16/10;border-radius:0;border:none;border-bottom:1px solid var(--line);}
+  .race-body{padding:34px;}
+  .race-tag{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+  .race h3{font-family:var(--ff-display);font-weight:500;font-size:1.7rem;margin:10px 0 12px;}
+  .race p{font-size:.94rem;line-height:1.7;color:rgba(239,233,220,.68);}
+  .race-stats{display:flex;gap:0;margin-top:26px;border-top:1px solid var(--line);}
+  .race-stats div{flex:1;padding:18px 0 0;font-family:var(--ff-mono);}
+  .race-stats .k{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,233,220,.5);}
+  .race-stats .v{font-size:1.1rem;color:var(--sand);margin-top:4px;}
+  .stations{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .stations span{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.06em;padding:6px 11px;border:1px solid var(--line-strong);border-radius:100px;color:rgba(239,233,220,.8);}
+
+  /* ---------- Testimonials ---------- */
+  .testi-track-wrap{overflow:hidden;}
+  .testi-track{display:flex;gap:24px;transition:transform .7s var(--ease);}
+  .testi-card{flex:0 0 min(420px,100%);background:rgba(239,233,220,.05);border:1px solid var(--line);border-radius:10px;padding:36px;}
+  .testi-card p.quote{font-family:var(--ff-display);font-style:italic;font-size:1.12rem;line-height:1.55;margin-bottom:26px;color:rgba(239,233,220,.6);}
+  .testi-person{display:flex;align-items:center;gap:14px;}
+  .testi-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(160deg,var(--raise),var(--accent));flex-shrink:0;}
+  .testi-name{font-size:.9rem;font-weight:600;}
+  .testi-role{font-size:.76rem;color:rgba(239,233,220,.55);}
+  .testi-nav{display:flex;gap:14px;margin-top:36px;justify-content:center;}
+  .testi-dot{width:8px;height:8px;border-radius:50%;background:var(--line-strong);transition:background .3s,transform .3s;}
+  .testi-dot.active{background:var(--accent);transform:scale(1.3);}
+  @media (max-width:640px){.testi-card{padding:26px 22px;}}
+
+  /* ---------- Programs ---------- */
+  .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media (max-width:900px){.plans-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto;}}
+  .plan{border:1px solid var(--line);border-radius:12px;padding:40px 32px;display:flex;flex-direction:column;position:relative;transition:transform .45s var(--ease),border-color .45s var(--ease);}
+  .plan:hover{transform:translateY(-8px);border-color:var(--sand);}
+  .plan.featured{background:linear-gradient(165deg,rgba(255,106,61,.14),transparent);border-color:var(--accent);}
+  .plan-badge{position:absolute;top:-13px;left:32px;font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.1em;background:var(--accent);color:var(--ink);padding:5px 12px;border-radius:100px;}
+  .plan-name{font-family:var(--ff-display);font-size:1.5rem;margin-bottom:8px;}
+  .plan-desc{font-size:.86rem;color:rgba(239,233,220,.62);margin-bottom:26px;min-height:40px;}
+  .plan-price{font-family:var(--ff-mono);font-size:2.2rem;color:var(--accent);margin-bottom:4px;}
+  .plan-price span{font-size:.9rem;color:rgba(239,233,220,.55);}
+  .plan-cadence{font-size:.76rem;color:rgba(239,233,220,.5);margin-bottom:30px;}
+  .plan-features{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:36px;flex-grow:1;}
+  .plan-features li{font-size:.88rem;display:flex;gap:10px;color:rgba(239,233,220,.78);}
+  .plan-features li::before{content:'—';color:var(--accent);}
+  .plan-cta{text-align:center;padding:14px;border-radius:100px;border:1px solid var(--line-strong);font-size:.88rem;letter-spacing:.03em;transition:all .35s var(--ease);}
+  .plan.featured .plan-cta{background:var(--accent);color:var(--ink);border-color:var(--accent);}
+  .plan-cta:hover{border-color:var(--accent);background:rgba(239,233,220,.1);}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:820px;margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:26px 4px;font-size:1.02rem;font-weight:500;}
+  .faq-q .plus{font-family:var(--ff-mono);font-size:1.2rem;color:var(--accent);transition:transform .4s var(--ease);flex-shrink:0;margin-left:20px;}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);}
+  .faq-a p{padding:0 4px 26px;color:rgba(239,233,220,.68);line-height:1.7;font-size:.94rem;max-width:70ch;}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+  @media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:50px;}}
+  .field{margin-bottom:22px;}
+  .field label{display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(239,233,220,.55);margin-bottom:10px;}
+  .field input,.field textarea,.field select{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line-strong);color:var(--cream);font-family:var(--ff-body);font-size:1rem;padding:10px 2px;transition:border-color .3s;border-radius:0;}
+  .field select option{background:var(--deep);}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);}
+  .field textarea{resize:vertical;min-height:90px;}
+  .map-box{aspect-ratio:4/3;border-radius:8px;border:1px solid var(--line);margin-bottom:24px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;
+    background:repeating-linear-gradient(0deg,rgba(239,233,220,.07) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,rgba(239,233,220,.07) 0 1px,transparent 1px 34px),var(--deep);}
+  .map-pin{width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--accent);transform:rotate(-45deg);}
+  .map-label{font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.08em;color:rgba(239,233,220,.5);}
+  .contact-detail{font-family:var(--ff-mono);font-size:.9rem;color:var(--sand);margin-bottom:8px;}
+  .form-note{font-size:.8rem;color:rgba(239,233,220,.55);margin-top:16px;min-height:1.2em;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);padding:80px 0 30px;}
+  .footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:40px;padding-bottom:50px;border-bottom:1px solid var(--line);}
+  .footer-logo{font-weight:700;font-size:1.35rem;letter-spacing:-.035em;color:#fff;max-width:340px;line-height:1.3;}
+  .footer-logo small{display:block;font-size:.85rem;font-weight:400;letter-spacing:0;color:rgba(239,233,220,.7);margin-top:6px;}
+  .footer-logo span{color:var(--accent);}
+  .footer-social{display:flex;gap:16px;}
+  .footer-social a{width:42px;height:42px;border:1px solid var(--line-strong);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .35s var(--ease);}
+  .footer-social a:hover{background:var(--accent);border-color:var(--accent);color:var(--ink);transform:translateY(-3px);}
+  .footer-cols{display:flex;gap:80px;flex-wrap:wrap;}
+  .footer-col h4{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(239,233,220,.5);margin-bottom:18px;}
+  .footer-col a,.footer-col p{display:block;font-size:.9rem;margin-bottom:10px;color:rgba(239,233,220,.75);}
+  .footer-col a:hover{color:var(--accent);}
+  .footer-bottom{display:flex;justify-content:space-between;padding-top:30px;flex-wrap:wrap;gap:14px;font-size:.78rem;color:rgba(239,233,220,.45);}
+
+  #totop{position:fixed;bottom:28px;right:28px;width:48px;height:48px;border-radius:50%;background:rgba(18,23,19,.75);border:1px solid var(--line-strong);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:500;opacity:0;pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease),background .35s;}
+  #totop.show{opacity:1;pointer-events:all;}
+  #totop:hover{background:var(--accent);color:var(--ink);transform:translateY(-3px);}
+  @media (max-width:640px){#totop{width:44px;height:44px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));}}
+
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}.marquee-track{animation:none;}}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<header id="site-header">
+  <nav class="wrap">
+    <a href="#" class="logo">[coachname]<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#balance">Approach</a></li>
+      <li><a href="#services">Coaching</a></li>
+      <li><a href="#athlete">HYROX &amp; Marathon</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta desktop">Book a Call</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div id="mobile-panel">
+  <a href="#about">About</a>
+  <a href="#balance">Approach</a>
+  <a href="#services">Coaching</a>
+  <a href="#athlete">HYROX &amp; Marathon</a>
+  <a href="#programs">Programs</a>
+  <a href="#contact">Book a Call</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <svg id="route" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="hero-grain"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Balanced Lifestyle Coach</div>
+    <h1 class="headline">Balance isn't built in a day. <em>It's built daily.</em></h1>
+    <p class="hero-sub">A balanced diet, balanced training and a pace you can actually keep. Coaching from a Level 3 certified coach who trains for HYROX and marathons, and lives the method.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary" data-ripple>Start Your Journey</a>
+      <a href="#programs" class="btn-secondary">View Programs
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="vitals-strip">
+    <div class="vital"><span class="label">Certification</span><span class="value">Level 3 Coach</span></div>
+    <div class="vital"><span class="label">Race</span><span class="value">HYROX Athlete</span></div>
+    <div class="vital"><span class="label">Distance</span><span class="value">42.2 km Marathoner</span></div>
+    <div class="vital"><span class="label">Method</span><span class="value">Diet · Training · Life</span></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="alt" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="photo reveal">
+        <div class="frame-tag">FIG. 01 · COACH</div>
+        <div class="ph-label">[ Coach Photo ]<br>1200 × 1500</div>
+      </div>
+      <div>
+        <span class="section-eyebrow reveal">About the Coach</span>
+        <h2 class="section-title reveal">A coach who <em>trains like you do.</em></h2>
+        <div class="about-bio reveal" style="margin-top:26px;">
+          <p>[Coach Name] is a balanced lifestyle coach and Level 3 certified coach. Away from clients, they race HYROX and run marathons, so the advice you get has been tested on real start lines, not just on paper.</p>
+          <p>The philosophy is simple: you don't need extremes. You need a balanced plate, balanced training and habits that fit your real life, repeated long enough to change you.</p>
+        </div>
+        <div class="creds reveal">
+          <div class="cred">Level 3<br>Certified Coach</div>
+          <div class="cred">HYROX<br>Competitor</div>
+          <div class="cred">Marathon<br>Finisher</div>
+        </div>
+        <div class="counters reveal-stagger">
+          <div class="counter"><div class="num">[XX]+</div><div class="cap">Years Coaching</div></div>
+          <div class="counter"><div class="num">[XX]+</div><div class="cap">Clients Coached</div></div>
+          <div class="counter"><div class="num">[XX]</div><div class="cap">Races Finished</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BALANCE ================= -->
+<section id="balance">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <svg class="scale" viewBox="0 0 120 56" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M60 18V52M44 52h32"/>
+        <g class="beam"><path d="M18 18h84"/><path d="M18 18l-10 18h20zM102 18l-10 18h20z"/><circle cx="60" cy="18" r="3" fill="currentColor"/></g>
+      </svg>
+      <span class="section-eyebrow">The Approach</span>
+      <h2 class="section-title">Three things, <em>in balance.</em></h2>
+      <p class="section-desc">No crash diets. No punishing workouts. Just three pillars that support each other, so progress doesn't fall apart the moment life gets busy.</p>
+    </div>
+    <div class="balance-grid reveal-stagger">
+      <div class="pillar">
+        <span class="idx">01 / DIET</span>
+        <h3>Balanced <em>Diet</em></h3>
+        <p>Real food, sensible portions and enough protein to recover. Nothing banned, nothing extreme.</p>
+        <ul><li>Simple plate-building guide</li><li>Flexible around family meals</li><li>Fuel for training days</li></ul>
+      </div>
+      <div class="pillar">
+        <span class="idx">02 / TRAINING</span>
+        <h3>Balanced <em>Workout</em></h3>
+        <p>Strength, conditioning and mobility in the right mix, so you get fitter without burning out.</p>
+        <ul><li>Strength + cardio + mobility</li><li>Progressed week by week</li><li>Home, gym or outdoors</li></ul>
+      </div>
+      <div class="pillar">
+        <span class="idx">03 / LIFESTYLE</span>
+        <h3>Balanced <em>Life</em></h3>
+        <p>Sleep, stress, steps and recovery. The habits that decide whether the plan actually sticks.</p>
+        <ul><li>Sleep &amp; recovery check-ins</li><li>Daily movement targets</li><li>Habits that fit your schedule</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOT A 1-2 DAY TASK ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>It's not a one or two day task</span><span class="dot">●</span>
+    <span>Consistency over intensity</span><span class="dot">●</span>
+    <span>Small steps, every day</span><span class="dot">●</span>
+    <span>Progress, not perfection</span><span class="dot">●</span>
+    <span>It's not a one or two day task</span><span class="dot">●</span>
+    <span>Consistency over intensity</span><span class="dot">●</span>
+    <span>Small steps, every day</span><span class="dot">●</span>
+    <span>Progress, not perfection</span><span class="dot">●</span>
+  </div>
+</div>
+
+<section class="alt" id="journey">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">The Journey</span>
+      <h2 class="section-title">It's not a one or two day task. <em>It's a process.</em></h2>
+      <p class="section-desc">Real change happens in stages. Here's how a coaching journey usually unfolds, at your pace.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="step"><div class="bar"></div><span class="when">Weeks 1–2</span><h3>Assess</h3><p>We look at your routine, food, training history and goals, then set a starting point you can hit.</p></div>
+      <div class="step"><div class="bar"></div><span class="when">Weeks 3–6</span><h3>Build Habits</h3><p>Balanced meals, regular training and better sleep become part of your normal week.</p></div>
+      <div class="step"><div class="bar"></div><span class="when">Weeks 7–12</span><h3>Progress</h3><p>Training gets more specific. Strength, stamina and energy start to move in the right direction.</p></div>
+      <div class="step"><div class="bar"></div><span class="when">Beyond</span><h3>Sustain</h3><p>You own the habits. Pick a new goal: a first 5K, a HYROX race or a marathon.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Coaching</span>
+      <h2 class="section-title">One coach for <em>the whole picture.</em></h2>
+      <p class="section-desc">Training, nutrition and lifestyle under one coaching relationship, so every part of the plan pulls in the same direction.</p>
+    </div>
+    <div class="services-grid reveal-stagger">
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg>
+        <h3>Lifestyle Coaching</h3>
+        <p>Sleep, stress, steps and routine. Building a week that supports your goals instead of fighting them.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M5 8h14M6 12h12M7 16h10"/></svg>
+        <h3>Nutrition Guidance</h3>
+        <p>Balanced, flexible eating built around your schedule and the food you actually enjoy.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6.5 6.5l11 11M4 9V4h5M20 15v5h-5"/></svg>
+        <h3>Strength &amp; Conditioning</h3>
+        <p>Structured programming that balances strength, cardio and mobility for all-round fitness.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>
+        <h3>HYROX Prep</h3>
+        <p>Running plus functional stations. Race-specific blocks for first-timers and returning athletes.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 17l6-6 4 4 8-8M21 7v6M21 7h-6"/></svg>
+        <h3>Marathon &amp; Run Coaching</h3>
+        <p>From couch to 5K up to the full 42.2 km, with sensible mileage build-ups and taper plans.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <h3>1:1 &amp; Online Coaching</h3>
+        <p>In-person sessions or remote coaching with weekly check-ins, wherever you train.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HYROX & MARATHON ================= -->
+<section class="alt" id="athlete">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Coach &amp; Athlete</span>
+      <h2 class="section-title">Tested on <em>real start lines.</em></h2>
+      <p class="section-desc">Racing keeps the coaching honest. What works in training for HYROX and the marathon is what goes into your plan.</p>
+    </div>
+    <div class="race-grid reveal-stagger">
+      <div class="race">
+        <div class="photo"><div class="frame-tag">RACE · HYROX</div><div class="ph-label">[ HYROX Race Photo ]</div></div>
+        <div class="race-body">
+          <span class="race-tag">Fitness Racing</span>
+          <h3>HYROX</h3>
+          <p>8 × 1 km runs, each followed by a functional workout station. It rewards balanced fitness: strength and endurance together.</p>
+          <div class="stations"><span>SkiErg</span><span>Sled Push</span><span>Sled Pull</span><span>Burpee Broad Jumps</span><span>Rowing</span><span>Farmers Carry</span><span>Sandbag Lunges</span><span>Wall Balls</span></div>
+          <div class="race-stats"><div><div class="k">Best Time</div><div class="v">[ --:--:-- ]</div></div><div><div class="k">Division</div><div class="v">[ Open / Pro ]</div></div></div>
+        </div>
+      </div>
+      <div class="race">
+        <div class="photo"><div class="frame-tag">RACE · MARATHON</div><div class="ph-label">[ Marathon Race Photo ]</div></div>
+        <div class="race-body">
+          <span class="race-tag">Endurance</span>
+          <h3>Marathon</h3>
+          <p>42.2 km of patience. Months of steady, consistent training, which is exactly the mindset behind balanced lifestyle coaching.</p>
+          <div class="stations"><span>Base Building</span><span>Long Runs</span><span>Tempo</span><span>Fuelling</span><span>Taper</span><span>Race Day</span></div>
+          <div class="race-stats"><div><div class="k">Best Time</div><div class="v">[ --:--:-- ]</div></div><div><div class="k">Races</div><div class="v">[ Race names ]</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Client Voices</span>
+      <h2 class="section-title">Told in their <em>own words.</em></h2>
+    </div>
+    <div class="testi-track-wrap reveal">
+      <div class="testi-track" id="testi-track">
+        <div class="testi-card"><p class="quote">[ Real client testimonial goes here. ]</p><div class="testi-person"><div class="testi-avatar"></div><div><div class="testi-name">[Client Name]</div><div class="testi-role">[Goal · duration]</div></div></div></div>
+        <div class="testi-card"><p class="quote">[ Real client testimonial goes here. ]</p><div class="testi-person"><div class="testi-avatar"></div><div><div class="testi-name">[Client Name]</div><div class="testi-role">[Goal · duration]</div></div></div></div>
+        <div class="testi-card"><p class="quote">[ Real client testimonial goes here. ]</p><div class="testi-person"><div class="testi-avatar"></div><div><div class="testi-name">[Client Name]</div><div class="testi-role">[Goal · duration]</div></div></div></div>
+      </div>
+    </div>
+    <div class="testi-nav" id="testi-nav"></div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMS ================= -->
+<section class="alt" id="programs">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="section-eyebrow">Programs</span>
+      <h2 class="section-title">Choose your <em>pace.</em></h2>
+    </div>
+    <div class="plans-grid reveal-stagger">
+      <div class="plan">
+        <div class="plan-name">Balance</div>
+        <div class="plan-desc">Build the basics: balanced eating, regular training, better habits.</div>
+        <div class="plan-price">[XX]<span>/mo</span></div>
+        <div class="plan-cadence">Billed monthly · Cancel anytime</div>
+        <ul class="plan-features"><li>Training plan (home or gym)</li><li>Balanced nutrition guide</li><li>Monthly check-in call</li><li>Habit tracker</li></ul>
+        <a href="#contact" class="plan-cta">Get Started</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-badge">Most Chosen</div>
+        <div class="plan-name">Lifestyle</div>
+        <div class="plan-desc">Full coaching across diet, training and lifestyle, adjusted every week.</div>
+        <div class="plan-price">[XX]<span>/mo</span></div>
+        <div class="plan-cadence">Billed monthly · Cancel anytime</div>
+        <ul class="plan-features"><li>Everything in Balance</li><li>Weekly plan adjustments</li><li>Form review via video</li><li>Sleep &amp; recovery guidance</li><li>Direct messaging</li></ul>
+        <a href="#contact" class="plan-cta">Get Started</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Race Ready</div>
+        <div class="plan-desc">Event-specific coaching for a HYROX race or marathon.</div>
+        <div class="plan-price">[XX]<span>/block</span></div>
+        <div class="plan-cadence">[XX]-week block · Limited spots</div>
+        <ul class="plan-features"><li>Everything in Lifestyle</li><li>HYROX or marathon programme</li><li>Race-day fuelling plan</li><li>Pacing &amp; taper strategy</li><li>Bi-weekly video calls</li></ul>
+        <a href="#contact" class="plan-cta">Apply Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="section-eyebrow">FAQ</span>
+      <h2 class="section-title">Questions, <em>answered.</em></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <button class="faq-q">How soon will I see results? <span class="plus">+</span></button>
+        <div class="faq-a"><p>It's not a one or two day task. Most people feel better energy and routine within the first few weeks; visible and performance changes take longer and depend on consistency, sleep and starting point. There are no guaranteed timelines, only steady progress.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need to be fit to start? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Not at all. Plans start from where you are today, whether that's no exercise at all or you're already training.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">I've never done HYROX or a marathon. Can you coach me? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. We build a base first, then move into race-specific training with enough time to arrive at the start line healthy and prepared.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Will I have to follow a strict diet? <span class="plus">+</span></button>
+        <div class="faq-a"><p>No. The focus is a balanced diet with real food and flexible portions, built around your family meals and schedule. No crash diets.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What if I have an injury or medical condition? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Tell us at intake. Training is adjusted around what your body can handle. For medical conditions, pregnancy or medication, please get clearance from your doctor before starting.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="alt" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="section-eyebrow">Get In Touch</span>
+        <h2 class="section-title">Ready to find <em>your balance?</em></h2>
+        <p class="section-desc" style="margin-bottom:40px;">Tell us where you're starting from and what you're working towards.</p>
+        <form id="contact-form" novalidate>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" placeholder="Your full name" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required></div>
+          <div class="field"><label for="f-phone">Phone / WhatsApp</label><input id="f-phone" type="tel" placeholder="+92 300 0000000" autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="f-goal">Main Goal</label>
+            <select id="f-goal"><option>Balanced lifestyle &amp; habits</option><option>Fat loss &amp; fitness</option><option>HYROX preparation</option><option>Marathon / running</option><option>Not sure yet</option></select>
+          </div>
+          <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" placeholder="Tell us about your goals..."></textarea></div>
+          <button type="submit" class="btn-primary" data-ripple>Send Message</button>
+          <p class="form-note" id="form-note" role="status"></p>
+        </form>
+      </div>
+      <div class="reveal">
+        <a href="#" class="map-box" aria-label="Location on map"><div class="map-pin"></div><span class="map-label">[ Location link ] →</span></a>
+        <div class="contact-detail">[email@coachdomain.com]</div>
+        <div class="contact-detail">[+92 XXX XXXXXXX]</div>
+        <div class="contact-detail" style="color:rgba(239,233,220,.6);font-family:var(--ff-body);">[City], Pakistan · In-person &amp; Online</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo">[coachname]<span>.</span><small>Balanced Lifestyle Coaching</small></div>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="Strava"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3L4 15h4l2-4 2 4h4zM14 15l2 4 2-4"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 4"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-top" style="border-bottom:none;padding-top:50px;">
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Navigate</h4><a href="#about">About</a><a href="#balance">Approach</a><a href="#programs">Programs</a><a href="#faq">FAQ</a></div>
+        <div class="footer-col"><h4>Coaching</h4><a href="#services">Lifestyle</a><a href="#athlete">HYROX</a><a href="#athlete">Marathon</a></div>
+        <div class="footer-col"><h4>Contact</h4><p>[email@coachdomain.com]</p><p>[+92 XXX XXXXXXX]</p><p>[City], Pakistan</p></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="yr">2026</span> [Coach Name]. All rights reserved.</div>
+      <div>Level 3 Certified Coach</div>
+    </div>
+  </div>
+</footer>
+
+<button id="totop" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* Scroll progress + header */
+const header=document.getElementById('site-header'),progress=document.getElementById('scroll-progress'),totop=document.getElementById('totop');
+function onScroll(){const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';header.classList.toggle('scrolled',h.scrollTop>40);totop.classList.toggle('show',h.scrollTop>600);}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+totop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* Mobile nav */
+const navToggle=document.getElementById('nav-toggle'),mobilePanel=document.getElementById('mobile-panel');
+navToggle.addEventListener('click',()=>mobilePanel.classList.toggle('open'));
+mobilePanel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobilePanel.classList.remove('open')));
+
+/* Reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal,.reveal-stagger').forEach(el=>io.observe(el));
+
+/* Ripple */
+document.querySelectorAll('[data-ripple]').forEach(btn=>btn.addEventListener('click',function(e){const r=document.createElement('span');r.className='ripple';const rect=this.getBoundingClientRect();r.style.left=(e.clientX-rect.left)+'px';r.style.top=(e.clientY-rect.top)+'px';this.appendChild(r);setTimeout(()=>r.remove(),650);}));
+
+/* Testimonials */
+const track=document.getElementById('testi-track'),cards=track.children.length,navWrap=document.getElementById('testi-nav');let ti=0;
+for(let i=0;i<cards;i++){const d=document.createElement('button');d.className='testi-dot'+(i===0?' active':'');d.setAttribute('aria-label','Testimonial '+(i+1));d.addEventListener('click',()=>{ti=i;updateTesti();});navWrap.appendChild(d);}
+function updateTesti(){const w=track.children[0].getBoundingClientRect().width+24;track.style.transform=`translateX(-${ti*w}px)`;[...navWrap.children].forEach((d,i)=>d.classList.toggle('active',i===ti));}
+setInterval(()=>{ti=(ti+1)%cards;updateTesti();},5500);
+window.addEventListener('resize',updateTesti);
+(function(){const wrap=document.querySelector('.testi-track-wrap');let sx=0,sy=0;
+  wrap.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  wrap.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){ti=(ti+(dx<0?1:-1)+cards)%cards;updateTesti();}},{passive:true});})();
+
+/* FAQ */
+document.querySelectorAll('.faq-item').forEach(item=>{const a=item.querySelector('.faq-a');if(item.classList.contains('open'))a.style.maxHeight=a.scrollHeight+'px';
+  item.querySelector('.faq-q').addEventListener('click',()=>{const was=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight=null;});if(!was){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}});});
+
+/* Contact form (front-end only until a backend is connected) */
+document.getElementById('contact-form').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('f-name').value.trim(),m=document.getElementById('f-email').value.trim(),note=document.getElementById('form-note');
+  if(!n||!/^\S+@\S+\.\S+$/.test(m)){note.textContent='Please add your name and a valid email.';return;}
+  note.textContent='Thanks, '+n.split(' ')[0]+'! We\'ll be in touch soon.';e.target.reset();});
+
+/* Hero: contour lines + a running route that draws itself */
+const svgNS='http://www.w3.org/2000/svg',route=document.getElementById('route');
+(function(){const cx=930,cy=330;
+  for(let i=0;i<13;i++){const r=60+i*48;let d='';
+    for(let a=0;a<=360;a+=15){const rad=a*Math.PI/180,w=Math.sin(rad*3+i)*14+Math.cos(rad*2+i*.6)*10;d+=(a?'L':'M')+(cx+(r+w)*Math.cos(rad)).toFixed(1)+' '+(cy+(r+w)*.6*Math.sin(rad)).toFixed(1)+' ';}
+    const p=document.createElementNS(svgNS,'path');p.setAttribute('class','contour');p.setAttribute('d',d+'Z');route.appendChild(p);}
+  const run=document.createElementNS(svgNS,'path');run.setAttribute('class','run');
+  run.setAttribute('d','M -20 760 C 160 700, 260 820, 420 740 S 640 560, 760 600 S 960 720, 1040 560 S 1120 300, 1300 260');route.appendChild(run);
+  const dot=document.createElementNS(svgNS,'circle');dot.setAttribute('r','6');dot.setAttribute('cx','-50');dot.setAttribute('cy','-50');route.appendChild(dot);
+  requestAnimationFrame(()=>setTimeout(()=>route.classList.add('drawn'),100));
+  const len=run.getTotalLength();let t0=null;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    (function step(ts){if(!t0)t0=ts;const k=((ts-t0)/9000)%1,pt=run.getPointAtLength(k*len);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);requestAnimationFrame(step);})(performance.now());}
+})();
+document.querySelector('.hero').addEventListener('mousemove',e=>{route.style.transform=`translate(${(e.clientX/innerWidth-.5)*16}px,${(e.clientY/innerHeight-.5)*16}px)`;});
+</script>
+</body>
+</html>
